@@ -19,7 +19,7 @@ import sys
 MAX_CHARS = 180
 
 LINE = (
-    "Fourth time at 2 AM and you still took nothing "
+    "Fourth time at 2 AM and all you did was stand in my light and stare "
     "\u2014 I've seen ghosts with better snack plans."
 )
 
@@ -34,6 +34,10 @@ def main():
     assert 1 <= len(text) <= MAX_CHARS, "line outside 1-180 char gate"
     assert text.strip(), "line is only whitespace"
     assert "\n" not in text, "line must be a single line"
+    # Exactly one sentence: a single terminal full stop, no other
+    # sentence-ending punctuation mid-line.
+    assert text.count(".") == 1 and text.endswith("."), \
+        "line must be exactly one sentence"
 
     path = output_path()
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -49,6 +53,8 @@ def main():
     assert 1 <= len(body) <= MAX_CHARS, "written text outside gate"
     assert body.strip(), "written text is only whitespace"
     assert "\n" not in body, "written text is not a single line"
+    assert body.count(".") == 1 and body.endswith("."), \
+        "written text is not exactly one sentence"
 
     digest = hashlib.sha256(raw).hexdigest()
     print(f"wrote {path}: {len(body)} chars, sha256 {digest}")
